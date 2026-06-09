@@ -10,19 +10,20 @@ end
 
 _schedule = {}
 
-function schedule(wake_ms, lambda)
-	if _schedule[wake_ms] then
+function schedule(wake_ms, namespace, lambda)
+	if _schedule[namespace .. '.' .. wake_ms] then
 		return
 	else
-		_schedule[wake_ms] = lambda
+		_schedule[namespace .. '.' .. wake_ms] = {wake_ms, lambda}
 	end
 end
 
 function run_scheduled_tasks()
-	for wake_ms, lambda in pairs(_schedule) do
+	for k, value in pairs(_schedule) do
+		wake_ms = value[1]
 		if (_timer_ms() >= wake_ms) then
-			lambda()
-			_schedule[wake_ms] = nil
+			value[2]()
+			_schedule[k] = nil
 		end
 	end
 end

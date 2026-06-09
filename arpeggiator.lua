@@ -1,4 +1,4 @@
-function arpeggiate (note_list, duration_list, instrument_name, vol, pan)
+function arpeggiate (note_list, duration_list, instrument, vol, pan)
 	return function ()
 		duration_length = #duration_list
 		local acc = 0
@@ -9,8 +9,9 @@ function arpeggiate (note_list, duration_list, instrument_name, vol, pan)
 			acc = acc + duration_ms
 			schedule(
 				wake_ms,
+				instrument,
 				play_midi(
-					instrument_name,
+					instrument,
 					note_list[i],
 					vol,
 					pan

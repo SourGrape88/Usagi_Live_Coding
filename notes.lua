@@ -13,11 +13,11 @@ _midi_freq_table = {
 	7902.13
 }
 
-intervals = {
-	major = {1,3,5,6,8,10,12},
-	minor = {1,2,4,6,8,9,11}
-}
+major = {0,2,4,5,7,9,11}
+minor = {0,1,3,5,7,8,10}
 
 function scale(intervals, key)
-
+	local notes = {}
+	for i, v in ipairs(intervals) do table.insert(notes, v + intervals[i] + key) end
+	return notes
 end
