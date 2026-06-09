@@ -1,7 +1,6 @@
 require 'time'
-require 'notes'
-require 'samples'
-require 'arpeggiator'
+require 'sound'
+require 'music'
 require 'rave'
 
 function _config()
