@@ -19,5 +19,3 @@ function arpeggiate (note_list, duration_list, instrument_name, vol, pan)
 		end
 	end
 end
-
-

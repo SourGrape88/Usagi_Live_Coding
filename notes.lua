@@ -1,20 +1,5 @@
-_freq_table = {
-	C		= 4186.01,
-	CS	= 4434.92,
-	D 	= 4698.63,
-	DS	= 4978.03,
-	E		= 5274.04,
-	F		= 5587.65,
-	FS	= 5919.91,
-	G		= 6271.93,
-	GS	= 6644.88,
-	A		= 7040.00,
-	AS	= 7458.62,
-	B		= 7902.13
-}
-
 _midi_freq_table = {
-	4186.01, -- MIDI NOTE 108
+	4186.01, -- MIDI NOTE 108, C8
 	4434.92,
 	4698.63,
 	4978.03,
@@ -28,10 +13,11 @@ _midi_freq_table = {
 	7902.13
 }
 
-_note_names = {'C','CS','D','DS','E','F','FS','G','GS','A','AS','B'}
-
-scale = {
+intervals = {
 	major = {1,3,5,6,8,10,12},
 	minor = {1,2,4,6,8,9,11}
 }
 
+function scale(intervals, key)
+
+end
