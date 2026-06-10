@@ -1,2 +1,13 @@
 export/
 *.swp
+
+build/
+dist/
+*.exe
+*.dll
+*.so
+*.o
+*.obj
+
+.DS_Store
+Thumbs.db
